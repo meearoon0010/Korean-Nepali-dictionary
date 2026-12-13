@@ -1233,11 +1233,13 @@ main {
 
 .word-image {
   width: 100%;
-  max-height: 160px;
-  object-fit: cover;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;      /* show the whole picture, never crop or zoom in */
+  background: var(--input-bg, #fff);
   border-radius: 10px;
   margin-top: 10px;
-  cursor: pointer;
+  cursor: zoom-in;
   display: block;
 }
 
@@ -2602,4 +2604,59 @@ nav.bottom-nav .nav-badge[hidden] { display: none; }
 @media (max-width: 599px) {
   .request-row .user-row-actions { width: 100%; }
   .request-row .user-row-actions .btn { flex: 1; }
+}
+
+
+/* =========================================================
+   FULL-SCREEN PICTURE VIEWER
+   ========================================================= */
+
+.image-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+  background: rgba(5, 12, 11, 0.94);
+  cursor: zoom-out;
+}
+
+.image-viewer[hidden] { display: none; }
+
+.image-viewer-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 110px);
+  max-height: calc(100dvh - 110px);
+  object-fit: contain;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.image-viewer-caption {
+  margin: 0;
+  max-width: 92%;
+  color: #fff;
+  font-size: 15px;
+  text-align: center;
+}
+
+.image-viewer-close {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
 }

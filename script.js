@@ -1,4 +1,53 @@
 /* =========================================================
+   PICTURE VIEWER (full screen, whole picture, no cropping)
+   ========================================================= */
+function openImageViewer(url, caption) {
+
+    let viewer = document.getElementById("imageViewer");
+
+    if (!viewer) {
+
+        viewer = document.createElement("div");
+
+        viewer.id = "imageViewer";
+
+        viewer.className = "image-viewer";
+
+        viewer.hidden = true;
+
+        viewer.innerHTML =
+            '<button type="button" class="image-viewer-close" aria-label="Close picture">&times;</button>' +
+            '<img class="image-viewer-img" alt="">' +
+            '<p class="image-viewer-caption"></p>';
+
+        viewer.addEventListener(
+            "click",
+            function () { viewer.hidden = true; }
+        );
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+                if (event.key === "Escape") viewer.hidden = true;
+            }
+        );
+
+        document.body.appendChild(viewer);
+
+    }
+
+    viewer.querySelector(".image-viewer-img").src = url;
+
+    viewer.querySelector(".image-viewer-img").alt = caption || "";
+
+    viewer.querySelector(".image-viewer-caption").textContent = caption || "";
+
+    viewer.hidden = false;
+
+}
+
+
+/* =========================================================
    NO-ZOOM GUARD (pinch, double-tap, Ctrl+wheel, Ctrl +/-)
    ========================================================= */
 (function () {
@@ -70,7 +119,7 @@
 
         /* not while a pop-up or the user list is open */
         return !document.querySelector(
-            ".modal-overlay:not([hidden]), .users-overlay:not([hidden])"
+            ".modal-overlay:not([hidden]), .users-overlay:not([hidden]), .image-viewer:not([hidden])"
         );
 
     }
@@ -5968,11 +6017,9 @@ const GROUP_PICTURE = "picture";
 
                 if (imageEl) {
 
-                    window.open(
-                        imageEl.getAttribute(
-                            "data-view-image"
-                        ),
-                        "_blank"
+                    openImageViewer(
+                        imageEl.getAttribute("data-view-image"),
+                        imageEl.getAttribute("alt") || ""
                     );
 
                     return;
