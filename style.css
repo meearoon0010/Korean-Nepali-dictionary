@@ -2697,3 +2697,36 @@ html[data-theme="dark"] { --ko-color: #CDB8FF; }     /* soft lavender on the dar
 /* darker orange for Nepali on the light card (easier to read) */
 :root { --ne-color: #A33F00; }
 html[data-theme="dark"] { --ne-color: #FFB067; }
+
+/* =========================================================
+   SIMILAR (green) and OPPOSITE (red): stronger, easier to read
+   ========================================================= */
+
+:root {
+  --similar-color: #0A6B2B;     /* clear green on the light card */
+  --opposite-color: #C1121F;    /* clear red on the light card */
+}
+
+html[data-theme="dark"] {
+  --similar-color: #6EE7A0;     /* bright green on the dark card */
+  --opposite-color: #FF8A8A;    /* bright red on the dark card */
+}
+
+.meta-line.similar-line b,
+.meta-line.similar-line .tagword,
+.meta-line.similar-line .tagword-item,
+.meta-line.similar-line .tagword-sep {
+  color: var(--similar-color);
+}
+
+.meta-line.opposite-line b,
+.meta-line.opposite-line .tagword,
+.meta-line.opposite-line .tagword-item,
+.meta-line.opposite-line .tagword-sep {
+  color: var(--opposite-color);
+}
+
+.meta-line.similar-line .tagword,
+.meta-line.opposite-line .tagword {
+  font-weight: 700;
+}
