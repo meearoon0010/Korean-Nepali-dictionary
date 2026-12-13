@@ -1,16 +1,3 @@
-/* 어휘 text: Nepali (Devanagari) runs get their own colour so they stand apart from Korean */
-function eohwiHtml(text) {
-
-    return escapeHtml(text).replace(
-        /[\u0900-\u097F](?:[\u0900-\u097F\u200C\u200D\s,.;:()\-\u2013\/!?\u0964\u0965]*[\u0900-\u097F\u0964\u0965])?/g,
-        function (run) {
-            return '<span class="ne-text">' + run + "</span>";
-        }
-    );
-
-}
-
-
 /* =========================================================
    PICTURE VIEWER (full screen, whole picture, no cropping)
    ========================================================= */
@@ -3636,6 +3623,20 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
     }
+
+
+    /* 어휘 text: Nepali (Devanagari) runs get their own colour so they stand apart from Korean */
+    function eohwiHtml(text) {
+
+        return escapeHtml(text).replace(
+            /[\u0900-\u097F](?:[\u0900-\u097F\u200C\u200D\s,.;:()\-\u2013\/!?\u0964\u0965]*[\u0900-\u097F\u0964\u0965])?/g,
+            function (run) {
+                return '<span class="ne-text">' + run + "</span>";
+            }
+        );
+
+    }
+
 
 
     /* =====================================================
