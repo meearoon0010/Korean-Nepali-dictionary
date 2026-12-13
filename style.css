@@ -2674,3 +2674,26 @@ html[data-theme="dark"] { --ne-color: #FFB067; }    /* readable on the dark card
   color: var(--ne-color);
   font-weight: 600;
 }
+
+/* =========================================================
+   어휘 TEXT COLOURS: Korean = purple, Nepali = orange
+   (both chosen to be easy to read on the light and the dark card)
+   ========================================================= */
+
+:root { --ko-color: #5B2A9E; }                       /* deep purple on the light card */
+
+html[data-theme="dark"] { --ko-color: #CDB8FF; }     /* soft lavender on the dark card */
+
+.word-description {
+  color: var(--ko-color);
+  font-weight: 600;
+}
+
+.word-description b,
+.label-eohwi {
+  color: var(--ko-color);
+}
+
+/* darker orange for Nepali on the light card (easier to read) */
+:root { --ne-color: #A33F00; }
+html[data-theme="dark"] { --ne-color: #FFB067; }
