@@ -2660,3 +2660,17 @@ nav.bottom-nav .nav-badge[hidden] { display: none; }
   line-height: 1;
   cursor: pointer;
 }
+
+
+/* =========================================================
+   어휘 TEXT: Korean stays blue, Nepali gets its own colour (orange)
+   ========================================================= */
+
+:root { --ne-color: #C2570C; }                      /* readable on the light card */
+
+html[data-theme="dark"] { --ne-color: #FFB067; }    /* readable on the dark card */
+
+.word-description .ne-text {
+  color: var(--ne-color);
+  font-weight: 600;
+}
