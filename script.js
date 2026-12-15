@@ -2868,6 +2868,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let homeLimit = 60;
 
+    let searchExactCount = 0;
+
     let currentQuery =
         "";
 
@@ -3536,6 +3538,97 @@ document.addEventListener("DOMContentLoaded", function () {
        FILTER
        ===================================================== */
 
+    /* =====================================================
+       SEARCH RANKING: the word you typed first, related words below
+       ===================================================== */
+
+    function searchPieces(text) {
+
+        return normalize(text)
+            .split(/[,\/;\u3001]+/)
+            .map(function (part) { return part.trim(); })
+            .filter(function (part) { return part.length > 0; });
+
+    }
+
+    function searchScore(entry, nq) {
+
+        const ko = normalize(entry.ko);
+
+        const koPlain = ko.replace(/[()\[\]\s\-]+/g, "");
+
+        const nqPlain = nq.replace(/[()\[\]\s\-]+/g, "");
+
+        const np = searchPieces(entry.np);
+
+        /* 0 = exactly what was typed */
+        if (
+            ko === nq ||
+            (nqPlain && koPlain === nqPlain) ||
+            np.indexOf(nq) !== -1
+        ) {
+            return 0;
+        }
+
+        /* 1 = starts with it */
+        if (
+            ko.indexOf(nq) === 0 ||
+            np.some(function (p) { return p.indexOf(nq) === 0; })
+        ) {
+            return 1;
+        }
+
+        /* 2 = it is one whole word inside the entry */
+        if (
+            ko.split(/\s+/).indexOf(nq) !== -1 ||
+            np.some(function (p) { return p.split(/\s+/).indexOf(nq) !== -1; })
+        ) {
+            return 2;
+        }
+
+        /* 3 = contained in the Korean word, 4 = in the Nepali / English */
+        if (ko.indexOf(nq) !== -1) return 3;
+
+        if (normalize(entry.np).indexOf(nq) !== -1) return 4;
+
+        /* 5 = only a similar / opposite word matches */
+        return 5;
+
+    }
+
+    function rankSearchResults(list, query) {
+
+        const nq = normalize(query);
+
+        const scored = list.map(
+            function (entry) {
+                return { entry: entry, score: searchScore(entry, nq) };
+            }
+        );
+
+        scored.sort(
+            function (a, b) {
+
+                if (a.score !== b.score) return a.score - b.score;
+
+                const la = (a.entry.ko || "").length;
+                const lb = (b.entry.ko || "").length;
+
+                if (la !== lb) return la - lb;
+
+                return (a.entry.ko || "").localeCompare(b.entry.ko || "", "ko");
+
+            }
+        );
+
+        searchExactCount =
+            scored.filter(function (x) { return x.score === 0; }).length;
+
+        return scored.map(function (x) { return x.entry; });
+
+    }
+
+
     function isTrashView() {
 
         return (
@@ -3554,10 +3647,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 return [];
             }
 
-            return allData().filter(
-                function (entry) {
-                    return matches(entry, currentQuery);
-                }
+            return rankSearchResults(
+                allData().filter(
+                    function (entry) {
+                        return matches(entry, currentQuery);
+                    }
+                ),
+                currentQuery
             );
 
         }
@@ -4217,6 +4313,18 @@ document.addEventListener("DOMContentLoaded", function () {
             i < endIndex && i < data.length;
             i++
         ) {
+
+            if (currentTab === "search" && searchExactCount > 0) {
+
+                if (i === 0) {
+                    html += '<p class="search-divider">Your word</p>';
+                }
+
+                if (i === searchExactCount) {
+                    html += '<p class="search-divider">Related words</p>';
+                }
+
+            }
 
             html +=
                 cardHtml(

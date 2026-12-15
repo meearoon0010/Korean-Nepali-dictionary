@@ -2730,3 +2730,28 @@ html[data-theme="dark"] {
 .meta-line.opposite-line .tagword {
   font-weight: 700;
 }
+
+
+/* =========================================================
+   SEARCH RESULT SECTION LABELS
+   ========================================================= */
+
+.search-divider {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.search-divider:not(:first-child) { margin-top: 14px; }
+
+
+/* when opened from the home screen as an app */
+@media (display-mode: standalone) {
+  header.topbar { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+}
